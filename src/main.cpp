@@ -2,53 +2,10 @@
 #include <iostream>
 #include <thread>
 
-// #include "assets.hpp"
+#include "utils.hpp"
+#include "snake.hpp"
 
 #include <terminal_ctrl.hpp>
-
-struct Position
-{
-    int x {}; // colonne
-    int y {}; // ligne
-}; 
-
-struct Plateau 
-{
-    int width {20};
-    int height {10};
-
-    void Afficher() const
-    {
-        // mur du haut
-        std::cout << '+';
-        for(int i {0}; i < width; i++)
-        {
-            std::cout << '=';
-        }
-        std::cout << '+' << std::endl;
-
-        // murs gauche et droite
-        for(int colonne { 0 }; colonne < height; colonne ++)
-        {
-            std::cout << '|';
-            for(int ligne { 0 }; ligne < width; ligne ++)
-            {
-                std::cout << " ";
-            }   
-            std::cout << '|' << std::endl; 
-        }
-
-        // mur du bas
-        std::cout << '+';
-        for(int i {0}; i < width; i++)
-        {
-            std::cout << '=';
-        }
-        std::cout << '+' << std::endl;
-
-    }
-};
-
 
 
 int main() {
@@ -91,6 +48,7 @@ int main() {
     Plateau p {};
     p.Afficher();
 
-
+    Position case1 {3, 5};
+    Position case2 {5, 2};
 
 }
