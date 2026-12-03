@@ -2,7 +2,54 @@
 #include <iostream>
 #include <thread>
 
+// #include "assets.hpp"
+
 #include <terminal_ctrl.hpp>
+
+struct Position
+{
+    int x {}; // colonne
+    int y {}; // ligne
+}; 
+
+struct Plateau 
+{
+    int width {20};
+    int height {10};
+
+    void Afficher() const
+    {
+        // mur du haut
+        std::cout << '+';
+        for(int i {0}; i < width; i++)
+        {
+            std::cout << '=';
+        }
+        std::cout << '+' << std::endl;
+
+        // murs gauche et droite
+        for(int colonne { 0 }; colonne < height; colonne ++)
+        {
+            std::cout << '|';
+            for(int ligne { 0 }; ligne < width; ligne ++)
+            {
+                std::cout << " ";
+            }   
+            std::cout << '|' << std::endl; 
+        }
+
+        // mur du bas
+        std::cout << '+';
+        for(int i {0}; i < width; i++)
+        {
+            std::cout << '=';
+        }
+        std::cout << '+' << std::endl;
+
+    }
+};
+
+
 
 int main() {
     // Active le mode "raw" du terminal sous Linux et MacOS pour lire les touches sans appuyer sur Entrée. Sous Windows, ne fait rien car _getch() lit déjà les touches directement
@@ -38,5 +85,12 @@ int main() {
     // Restaure le curseur et efface l'écran avant de quitter
     terminal_ctrl::set_cursor_visibility(true);
     terminal_ctrl::clear_screen();
+
+
+    // initialisation du plateau
+    Plateau p {};
+    p.Afficher();
+
+
 
 }

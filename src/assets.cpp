@@ -1,15 +1,8 @@
-#include <iostream>
+#include "assets.hpp"
 
-struct Position
+
+
+int sum (int const a, int const b)
 {
-    int x {}; // colonne
-    int y {}; // ligne
-}; 
-
-struct Plateau 
-{
-    int width {10};
-    int height {10};
-
-};
-
+    return a + b;
+}
