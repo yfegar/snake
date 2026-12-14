@@ -1,12 +1,16 @@
 #include <chrono>
 #include <iostream>
 #include <thread>
-
-#include "utils.hpp"
-#include "snake.hpp"
-
 #include <terminal_ctrl.hpp>
 
+#include "plateau.hpp"
+#include "snake.hpp"
+
+
+void Draw(Plateau const& plateau, Snake const& snake, Position food)
+{    
+    // à compléter
+}
 
 int main() {
     // Active le mode "raw" du terminal sous Linux et MacOS pour lire les touches sans appuyer sur Entrée. Sous Windows, ne fait rien car _getch() lit déjà les touches directement
@@ -42,13 +46,5 @@ int main() {
     // Restaure le curseur et efface l'écran avant de quitter
     terminal_ctrl::set_cursor_visibility(true);
     terminal_ctrl::clear_screen();
-
-
-    // initialisation du plateau
-    Plateau p {};
-    p.Afficher();
-
-    Position case1 {3, 5};
-    Position case2 {5, 2};
 
 }

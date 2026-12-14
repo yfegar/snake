@@ -8,11 +8,4 @@ struct Position
 
 bool operator==(Position const& a, Position const& b);
 
-struct Plateau
-{
-    int width {20};
-    int height {10};
-
-    void Afficher() const;
-};
 
