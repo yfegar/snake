@@ -13,9 +13,8 @@ Snake init_snake(Position depart, int taille) {
     {
         snake.body.push_back({depart.x - i, depart.y});
     }
-  
     return snake;
-    }
+}
 
 Position prochaine_position(Snake const& snake)
 {
