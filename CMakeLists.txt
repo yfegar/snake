@@ -18,6 +18,7 @@ add_executable(snake
     src/position.cpp
     src/plateau.cpp
     src/snake.cpp
+    src/food.cpp
 )
 
 target_compile_features(snake PRIVATE cxx_std_20)

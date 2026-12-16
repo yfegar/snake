@@ -38,11 +38,35 @@ Position prochaine_position(Snake const &snake)
     return head;
 }
 
-void Snake::avancer()
+// void avancer(Snake& snake, bool eaten)
+// {
+//     Position new_head {prochaine_position(snake)};
+
+//     snake.body.push_back(new_head);
+
+//     if (!eaten)
+//     {
+//         snake.body.pop_back();  
+//     }
+// }
+
+bool avancer(Snake& snake, Position food)
 {
-    body.insert(body.begin(), prochaine_position(*this));
-    body.pop_back();
-};
+    Position new_head {prochaine_position(snake)}; 
+
+    bool eaten {new_head == food};
+
+    snake.body.insert(snake.body.begin(), new_head);
+
+    if (!eaten)
+    {
+        snake.body.pop_back();
+    } else
+    {
+        snake.score += 1;
+    }
+    return eaten;
+}
 
 bool Snake::auto_collision() const
 {

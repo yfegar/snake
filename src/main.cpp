@@ -1,14 +1,15 @@
 #include <chrono>
 #include <iostream>
 #include <thread>
+#include <random>
 #include <terminal_ctrl.hpp>
 
 #include "plateau.hpp"
 #include "position.hpp"
 #include "snake.hpp"
+#include "food.hpp"
 
-
-void Draw(Plateau const& plateau, Snake const& snake)
+void Draw(Plateau const& plateau, Snake const& snake, Position food)
 {  
     for (int y {0}; y < plateau.height; y++)
     {
@@ -18,7 +19,11 @@ void Draw(Plateau const& plateau, Snake const& snake)
             if (plateau.est_un_mur(p))
             {
                 std::cout << '#';
-            } 
+            } else if (p == food)
+            {
+                std::cout << '.';
+            }
+            
             else 
             {
                 bool is_snake {false};
@@ -59,6 +64,7 @@ int choisir_grille()
 
 int main() {
 
+    // Initialisation du plateau
     int choix_grille {choisir_grille()};
     Plateau plateau;
     if (choix_grille == 1)
@@ -72,8 +78,9 @@ int main() {
         plateau = {30,20};
     };
     
+    // Initialisation du snake et de la première nourriture
     Snake snake {init_snake({plateau.width / 2, plateau.height / 2}, 3)};
-    Draw(plateau, snake);
+    Position food {spawn_food(plateau, snake)};
 
     terminal_ctrl::RawModeGuard raw_mode {};
     terminal_ctrl::save_default_attributes();
@@ -117,24 +124,48 @@ int main() {
             }
         }
 
+        
+
+
+        // Échec = collision avec un mur
         if (plateau.est_un_mur(prochaine_position(snake)))
         {
             running = false;
             perdu = true;
-        } else 
+        } else if (snake.auto_collision())
         {
-            snake.avancer();
+            running = false;
+            perdu = true;
+        }
+        else 
+        {
+           bool eaten {avancer(snake, food)};
+           if (eaten)
+           {
+                food = spawn_food(plateau, snake);
+            }
         }
         
-        Draw(plateau, snake);
+        Draw(plateau, snake, food);
         
         // Simule une frame avec une pause: ajustez la durée pour changer la vitesse du jeu
         std::this_thread::sleep_for(std::chrono::milliseconds(150));
+
     }
 
     terminal_ctrl::restore_default_attributes();
     // Restaure le curseur et efface l'écran avant de quitter
     terminal_ctrl::set_cursor_visibility(true);
     terminal_ctrl::clear_screen();
+
+    if (perdu)
+        {
+            std::cout << "Game over..." << std::endl;
+        } else
+        {
+            std::cout << "Partie terminée !" << std::endl;
+        }
+        std::cout << "Votre score : " << snake.score << std::endl;
+        return 0;
 
 }

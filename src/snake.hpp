@@ -19,9 +19,9 @@ struct Snake {
     Direction direction {Direction::Forward};
     int score {};
 
-    void avancer();
     bool auto_collision() const;
 };
 
+bool avancer(Snake& snake, Position food);
 Snake init_snake(Position depart, int taille);
 Position prochaine_position(Snake const& snake);
