@@ -38,16 +38,13 @@ Position prochaine_position(Snake const &snake)
     return head;
 }
 
-void Snake::avancer(bool grandir)
+void Snake::avancer()
 {
     body.insert(body.begin(), prochaine_position(*this));
-    if (!grandir)
-    {
-        body.pop_back();
-    }
+    body.pop_back();
 };
 
-bool Snake::collision() const
+bool Snake::auto_collision() const
 {
     for (std::size_t i{1}; i < body.size(); i++)
     {
@@ -57,26 +54,4 @@ bool Snake::collision() const
         }
     }
     return false;
-};
-
-void Snake::change_direction(Direction new_direction)
-{
-    // pour pas faire demi-tour directement
-    if (direction == Direction::Forward && new_direction == Direction::Backward)
-    {
-        return;
-    };
-    if (direction == Direction::Backward && new_direction == Direction::Forward)
-    {
-        return;
-    };
-    if (direction == Direction::Up && new_direction == Direction::Down)
-    {
-        return;
-    };
-    if (direction == Direction::Down && new_direction == Direction::Up)
-    {
-        return;
-    };
-    direction == new_direction;
 };

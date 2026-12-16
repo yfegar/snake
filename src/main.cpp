@@ -9,8 +9,7 @@
 
 
 void Draw(Plateau const& plateau, Snake const& snake)
-{    
-    // à compléter
+{  
     for (int y {0}; y < plateau.height; y++)
     {
         for (int x {0}; x < plateau.width; x++)
@@ -19,12 +18,27 @@ void Draw(Plateau const& plateau, Snake const& snake)
             if (plateau.est_un_mur(p))
             {
                 std::cout << '#';
-            } else if (p == snake.body.front())
+            } 
+            else 
             {
-                std::cout << 'O';
-            } else // rajouter corps du snake et nourriture
-            {
-                std::cout << ' ';
+                bool is_snake {false};
+                for (int i {0}; i < snake.body.size(); i++)
+                {
+                    if (snake.body[i] == p)
+                    {
+                        is_snake = true;
+                    } 
+                }
+                if (is_snake && p == snake.body.front())
+                {
+                    std::cout << 'O';
+                } else if (is_snake && p != snake.body.front())
+                {
+                    std::cout << 'o';
+                } else 
+                {
+                    std::cout << ' ';
+                }
             }
         }
         std::cout << '\n';
@@ -40,18 +54,7 @@ int choisir_grille()
     << "2. Moyen (20x20)\n"
     << "3. Grand (30x20)\n";
     std::cin >> taille_grille;
-    return taille_grille;
-
-    // if (taille_grille == 1)
-    // {
-    //     return Plateau(15,15);
-    // } else if (taille_grille == 2)
-    // {
-    //     return Plateau(20,20);
-    // } else if (taille_grille == 3)
-    // {
-    //     return Plateau(30,20);
-    // }   
+    return taille_grille;  
 }
 
 int main() {
@@ -72,8 +75,6 @@ int main() {
     Snake snake {init_snake({plateau.width / 2, plateau.height / 2}, 3)};
     Draw(plateau, snake);
 
-    // Active le mode "raw" du terminal sous Linux et MacOS pour lire les touches sans appuyer sur Entrée. Sous Windows, ne fait rien car _getch() lit déjà les touches directement
-    // Ce mode raw est automatiquement désactivé à la fin du programme
     terminal_ctrl::RawModeGuard raw_mode {};
     terminal_ctrl::save_default_attributes();
 
@@ -84,6 +85,7 @@ int main() {
     bool perdu {false};
 
     while (running && !perdu) {
+        
         // Efface l'écran et replace le curseur en haut à gauche
         terminal_ctrl::clear_screen();
         terminal_ctrl::set_cursor_position(1, 1);
@@ -96,9 +98,36 @@ int main() {
             if (*key == terminal_ctrl::KeyCode::KEY_ESCAPE) {
                 running = false;
             }
+            else if (*key == terminal_ctrl::KeyCode::KEY_RIGHT) {
+                // snake.change_direction(Direction::Forward);
+                snake.direction = Direction::Forward;
+            }
+            else if (*key == terminal_ctrl::KeyCode::KEY_LEFT) {
+                // snake.change_direction(Direction::Backward);
+                snake.direction = Direction::Backward;
+            }
+            else if (*key == terminal_ctrl::KeyCode::KEY_UP) {
+                // snake.change_direction(Direction::Up);
+                snake.direction = Direction::Up;
+
+            }
+            else if (*key == terminal_ctrl::KeyCode::KEY_DOWN) {
+                // snake.change_direction(Direction::Down);
+                snake.direction = Direction::Down;
+            }
         }
 
+        if (plateau.est_un_mur(prochaine_position(snake)))
+        {
+            running = false;
+            perdu = true;
+        } else 
+        {
+            snake.avancer();
+        }
+        
         Draw(plateau, snake);
+        
         // Simule une frame avec une pause: ajustez la durée pour changer la vitesse du jeu
         std::this_thread::sleep_for(std::chrono::milliseconds(150));
     }

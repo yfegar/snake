@@ -19,9 +19,8 @@ struct Snake {
     Direction direction {Direction::Forward};
     int score {};
 
-    void avancer(bool grandir);
-    bool collision() const;
-    void change_direction (Direction new_direction);
+    void avancer();
+    bool auto_collision() const;
 };
 
 Snake init_snake(Position depart, int taille);
