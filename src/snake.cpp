@@ -1,5 +1,18 @@
 #include "snake.hpp"
 
+bool Snake::auto_collision() const
+{
+    for (std::size_t i{1}; i < body.size(); i++)
+    {
+        if (body[0] == body[i])
+        {
+            return true;
+        }
+    }
+    return false;
+};
+
+
 Snake init_snake(Position depart, int taille)
 {
     Snake snake;
@@ -38,18 +51,6 @@ Position prochaine_position(Snake const &snake)
     return head;
 }
 
-// void avancer(Snake& snake, bool eaten)
-// {
-//     Position new_head {prochaine_position(snake)};
-
-//     snake.body.push_back(new_head);
-
-//     if (!eaten)
-//     {
-//         snake.body.pop_back();  
-//     }
-// }
-
 bool avancer(Snake& snake, Position food)
 {
     Position new_head {prochaine_position(snake)}; 
@@ -67,15 +68,3 @@ bool avancer(Snake& snake, Position food)
     }
     return eaten;
 }
-
-bool Snake::auto_collision() const
-{
-    for (std::size_t i{1}; i < body.size(); i++)
-    {
-        if (body[0] == body[i])
-        {
-            return true;
-        }
-    }
-    return false;
-};

@@ -22,6 +22,6 @@ struct Snake {
     bool auto_collision() const;
 };
 
-bool avancer(Snake& snake, Position food);
 Snake init_snake(Position depart, int taille);
 Position prochaine_position(Snake const& snake);
+bool avancer(Snake& snake, Position food);
