@@ -1,5 +1,5 @@
 #pragma once
-#pragma <vector>
+#include <vector>
 #include "position.hpp"
 
 // directions du serpent 
