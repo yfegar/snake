@@ -2,20 +2,22 @@
 #include <vector>
 #include "position.hpp"
 
-// directions du serpent 
+// directions du serpent
 //           Up
 // Backward      Forward
 //          Down
 
-enum class Direction {
-    Forward, 
-    Backward, 
-    Up, 
+enum class Direction
+{
+    Forward,
+    Backward,
+    Up,
     Down,
 };
 
-struct Snake {
-    std::vector<Position> body; 
+struct Snake
+{
+    std::vector<Position> body;
     Direction direction {Direction::Forward};
     int score {};
 

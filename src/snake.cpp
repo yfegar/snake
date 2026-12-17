@@ -2,7 +2,7 @@
 
 bool Snake::auto_collision() const
 {
-    for (std::size_t i{1}; i < body.size(); i++)
+    for (std::size_t i {1}; i < body.size(); i++)
     {
         if (body[0] == body[i])
         {
@@ -11,7 +11,6 @@ bool Snake::auto_collision() const
     }
     return false;
 };
-
 
 Snake init_snake(Position depart, int taille)
 {
@@ -23,14 +22,14 @@ Snake init_snake(Position depart, int taille)
     {
         taille = 1;
     }
-    for (int i{0}; i < taille; i++)
+    for (int i {0}; i < taille; i++)
     {
         snake.body.push_back({depart.x - i, depart.y});
     }
     return snake;
 }
 
-Position prochaine_position(Snake const &snake)
+Position prochaine_position(Snake const& snake)
 {
     Position head = snake.body.front();
     switch (snake.direction)
@@ -53,7 +52,7 @@ Position prochaine_position(Snake const &snake)
 
 bool avancer(Snake& snake, Position food)
 {
-    Position new_head {prochaine_position(snake)}; 
+    Position new_head{prochaine_position(snake)};
 
     bool eaten {new_head == food};
 
@@ -62,7 +61,8 @@ bool avancer(Snake& snake, Position food)
     if (!eaten)
     {
         snake.body.pop_back();
-    } else
+    }
+    else
     {
         snake.score += 1;
     }

@@ -1,7 +1,8 @@
 #pragma once
 #include "position.hpp"
 
-struct Plateau {
+struct Plateau
+{
     int width {};
     int height {};
 

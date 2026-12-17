@@ -11,9 +11,9 @@
 
 void Draw(Plateau const &plateau, Snake const &snake, Position food)
 {
-    for (int y{0}; y < plateau.height; y++)
+    for (int y {0}; y < plateau.height; y++)
     {
-        for (int x{0}; x < plateau.width; x++)
+        for (int x {0}; x < plateau.width; x++)
         {
             Position p{x, y};
             if (plateau.est_un_mur(p))
@@ -24,11 +24,10 @@ void Draw(Plateau const &plateau, Snake const &snake, Position food)
             {
                 std::cout << '.';
             }
-
             else
             {
                 bool is_snake{false};
-                for (int i{0}; i < snake.body.size(); i++)
+                for (int i {0}; i < snake.body.size(); i++)
                 {
                     if (snake.body[i] == p)
                     {
@@ -53,9 +52,10 @@ void Draw(Plateau const &plateau, Snake const &snake, Position food)
     }
 }
 
+// Choix de la taille de la grille
 int choisir_grille()
 {
-    int taille_grille{0};
+    int taille_grille {0};
 
     std::cout << "Bienvenue dans le jeu du Snake\n"
               << "Choisissez la taille du plateau : \n"
@@ -67,9 +67,10 @@ int choisir_grille()
     return taille_grille;
 }
 
+// Amélioration : Choix des commandes
 int choisir_commandes()
 {
-    int commandes_choisies{};
+    int commandes_choisies {};
     std::cout << "Choisissez vos commandes : \n"
               << "1. Flèches directionnelles\n"
               << "2. Touches ZQSD\n";
@@ -82,8 +83,8 @@ int choisir_commandes()
 int main()
 {
 
-    // Initialisation du plateau
-    int choix_grille{choisir_grille()};
+    // Initialisation du plateau en fonction du choix du joueur
+    int choix_grille {choisir_grille()};
     Plateau plateau;
     if (choix_grille == 1)
     {
@@ -98,11 +99,11 @@ int main()
         plateau = {30, 20};
     };
 
-    int choix_commandes{choisir_commandes()};
+    int choix_commandes {choisir_commandes()};
 
     // Initialisation du snake et de la première nourriture
-    Snake snake{init_snake({plateau.width / 2, plateau.height / 2}, 3)};
-    Position food{spawn_food(plateau, snake)};
+    Snake snake {init_snake({plateau.width / 2, plateau.height / 2}, 3)};
+    Position food {spawn_food(plateau, snake)};
 
     terminal_ctrl::RawModeGuard raw_mode{};
     terminal_ctrl::save_default_attributes();
@@ -110,8 +111,8 @@ int main()
     // Cache le curseur pour éviter les clignotements pendant le redessin.
     terminal_ctrl::set_cursor_visibility(false);
 
-    bool running{true};
-    bool perdu{false};
+    bool running {true};
+    bool perdu {false};
 
     while (running && !perdu)
     {
@@ -120,7 +121,7 @@ int main()
         terminal_ctrl::clear_screen();
         terminal_ctrl::set_cursor_position(1, 1);
 
-        std::cout << "Snake template\n";
+        std::cout << "SNAKE\n";
         std::cout << "Appuyez sur Echap pour quitter\n";
 
         // Vide toutes les touches en attente sans bloquer la boucle de jeu
@@ -131,6 +132,7 @@ int main()
                 running = false;
             }
 
+            // si je joueur choisit les flèches directionnelles
             else if (choix_commandes == 1)
             {
                 if (*key == terminal_ctrl::KeyCode::KEY_RIGHT)
@@ -150,6 +152,7 @@ int main()
                     snake.direction = Direction::Down;
                 }
             }
+            // si je joueur choisit les touches ZQSD
             else if (choix_commandes == 2)
             {
                 if (*key == terminal_ctrl::KeyCode::KEY_D || *key == static_cast<terminal_ctrl::KeyCode>('d'))
@@ -171,7 +174,7 @@ int main()
             }
         }
 
-        // Échec = collision avec un mur
+        // Échec = collision avec un mur ou auto-collision
         if (plateau.est_un_mur(prochaine_position(snake)))
         {
             running = false;
