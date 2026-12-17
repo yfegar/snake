@@ -40,7 +40,7 @@ Youna Fegar - IMAC 1 - TD 1
 | choisir_grille()   | Demande au joueur de choisir la taille du plateau   |
 | choisir_commandes()     | Demande au joueur de choisir entre les flèches directionnelles et les touches ZQSD   |
 | prochaine_position()     | Calcule la prochaine position de la tête du serpent en fonction de sa direction   |
-| avancer()     | Déplace le serpend d'une case en vérifiant s'il mange une nourriture  |
+| avancer()     | Déplace le serpent d'une case en vérifiant s'il mange une nourriture  |
 | spawn_food()     | Génère une nourriture à une position aléatoire sur le plateau, en évitant le corps du serpent  |
 | draw()     | Affiche le plateau, le serpent et la nourriture dans le terminal  |
 
@@ -88,5 +88,5 @@ Si non, on enlève un élément du corps du snake pour le faire avancer.
 
 ### 4.3 Bilan 
 
-Programmer ce jeu m'a permis de gagner en aisance avec le C++ et avec les logiques mises en place dans un jeu comme celui-ci. 
+Programmer ce jeu m'a permis de gagner en aisance avec C++ et avec les logiques mises en place dans un jeu comme celui-ci. 
 J'étais un peu intimidée au premier abord, mais les différents TDs du semestre m'ont bien préparés à l'exercice. 
